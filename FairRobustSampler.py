@@ -81,6 +81,7 @@ class FairRobust(Sampler):
         self.y_data = y_tensor
         self.z_data = z_tensor
         
+        self.useCuda = y_tensor.is_cuda
         
         self.alpha = parameters.alpha
         self.fairness_type = target_fairness
@@ -290,7 +291,9 @@ class FairRobust(Sampler):
             yhat_y = {}
             
             ones_array = np.ones(len(self.y_data))
-            ones_tensor = torch.FloatTensor(ones_array).cuda()
+            ones_tensor = torch.FloatTensor(ones_array)
+            if self.useCuda:
+                ones_tensor = ones_tensor.cuda()
             dp_loss = criterion((F.tanh(logit.squeeze())+1)/2, ones_tensor.squeeze()) # Note that ones tensor puts as the true label
             
             for tmp_yz in self.yz_tuple:
@@ -385,7 +388,9 @@ class FairRobust(Sampler):
                 
                 total_selected += 1        
         
-        clean_index = torch.LongTensor(clean_index).cuda()
+        clean_index = torch.LongTensor(clean_index)
+        if self.useCuda:
+            clean_index = clean_index.cuda()
         
         self.batch_num = int(len(clean_index)/self.batch_size)
         
