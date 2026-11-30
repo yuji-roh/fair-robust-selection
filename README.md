@@ -5,7 +5,8 @@
 ----------------------------------------------------------------------
 
 This directory is for simulating fair and robust sample selection on the 
-synthetic dataset. The program needs PyTorch, Jupyter Notebook, and CUDA.
+synthetic dataset. The program needs PyTorch and Jupyter Notebook.
+It uses CUDA when available and runs on the CPU otherwise.
 
 The directory contains a total of 5 files and 1 child directory: 
 1 README, 2 python files, 2 jupyter notebooks, 
